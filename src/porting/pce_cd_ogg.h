@@ -12,8 +12,9 @@
 #ifdef PCE_CD_OGG
 
 /* Contiguous decode arena, reserved BEFORE CD-RAM mapping.
- * Ys III / typical PCE-CD Vorbis needs ~162 KiB setup + a few KiB temp. */
-#define PCE_CD_OGG_ARENA_SIZE  (176u * 1024u)
+ * CHDtoOGG default -q 8 needs ~212 KiB setup_memory; 224 KiB leaves
+ * headroom for temp. Smaller encodes (~159 KiB setup) still fit. */
+#define PCE_CD_OGG_ARENA_SIZE  (224u * 1024u)
 
 /* True if any track in the TOC is OGG. */
 bool pce_cd_ogg_toc_needs_decoder(const pce_cd_toc_t *toc);

@@ -10,7 +10,8 @@
 #include <stdbool.h>
 
 /* 48 tracks covers real PCE-CD sets (Ys III has 25); keeps TOC BSS smaller so
- * the OGG decode arena (~168 KiB) still leaves room for full 256 KiB CD-RAM. */
+ * the OGG decode arena (up to ~224 KiB for CHDtoOGG -q 8) + LUT8 bonus still
+ * leave room for full 256 KiB CD-RAM. */
 #define PCE_CD_MAX_TRACKS   48
 #define PCE_CD_SECTOR_RAW   2352      /* bytes per raw sector (MODE1/2352, AUDIO) */
 #define PCE_CD_LEADIN_LBA   150       /* 2 s pre-gap: MSF 00:02:00 == LBA 0 */

@@ -13,7 +13,8 @@
 
 ### Fixed
 
-- Nothing.
+- OGG from CHDtoOGG default `-q 8`: grow decode arena to ~224 KiB (was ~168)
+  so Vorbis setup fits; CD-RAM stays FULL via LUT8 bonus + exram/save.
 
 ### Install
 

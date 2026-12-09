@@ -49,18 +49,24 @@ bool pce_cd_ogg_prepare(const pce_cd_toc_t *toc)
 	if (s_arena)
 		return true;
 
-	/* Leave enough bump for CD-RAM (19 banks) + EXRAM/save_buffer → 32 banks.
-	 * Host has a 1 MiB pool so 256 KiB arenas succeed there; device tops out
-	 * near 168–176 KiB after ADPCM moved out of BSS. */
-	const size_t leave_for_cd = 152u * 1024u;
+	/* CHDtoOGG -q 8 setup ≈ 212 KiB. With LUT8 bonus (~18 CD-RAM banks),
+	 * leave only a thin RAM_EMU strip (exram/save cover the rest) so a
+	 * 224 KiB arena still yields mapped=32/32. Host has a large bump so
+	 * the same try list succeeds without LUT8. */
+	size_t free_now = ram_get_free_size();
+	const int lut8 = pce_cd_lut8();
+	const size_t leave_for_cd = lut8 ? (48u * 1024u) : (152u * 1024u);
 	static const size_t try_sz[] = {
 		256u * 1024u,
-		PCE_CD_OGG_ARENA_SIZE, /* 176 */
+		PCE_CD_OGG_ARENA_SIZE, /* 224 — CHDtoOGG q8 */
+		208u * 1024u,
+		192u * 1024u,
+		176u * 1024u,
 		168u * 1024u,
 		160u * 1024u,
 	};
-	size_t free_now = ram_get_free_size();
 	for (size_t i = 0; i < sizeof(try_sz) / sizeof(try_sz[0]); i++) {
+		/* Never skip the ≤168 KiB fallbacks — better a small arena than none. */
 		if (try_sz[i] + leave_for_cd > free_now && try_sz[i] > 168u * 1024u)
 			continue;
 		s_arena = (char *)ram_malloc(try_sz[i]);
@@ -207,8 +213,10 @@ static bool ogg_open_track(const pce_cd_track_t *t)
 	int err = 0;
 	s_v = stb_vorbis_open_file(s_file, 0 /* keep FILE open */, &err, &alloc);
 	if (!s_v) {
-		MESSAGE_INFO("PCE-CD OGG: open failed err=%d path=%s arena=%d\n",
-			err, t->bin_path, s_arena_size);
+		MESSAGE_INFO("PCE-CD OGG: open failed err=%d%s path=%s arena=%d\n",
+			err,
+			(err == VORBIS_outofmem) ? " (setup outofmem — encode lower -q?)" : "",
+			t->bin_path, s_arena_size);
 		fclose(s_file);
 		s_file = NULL;
 		return false;

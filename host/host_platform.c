@@ -240,6 +240,11 @@ uint32_t host_platform_ticks_ms(void)
 #endif
 }
 
+uint32_t HAL_GetTick(void)
+{
+    return host_platform_ticks_ms();
+}
+
 int host_platform_audio_start(int rate, int half_len)
 {
     sample_rate = rate > 0 ? rate : 16000;

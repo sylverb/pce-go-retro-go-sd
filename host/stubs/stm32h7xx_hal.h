@@ -22,11 +22,7 @@ typedef enum {
     HAL_TIMEOUT = 3,
 } HAL_StatusTypeDef;
 
-static inline uint32_t HAL_GetTick(void)
-{
-    /* Overridden at runtime via host_platform_ticks_ms when linked. */
-    extern uint32_t host_platform_ticks_ms(void);
-    return host_platform_ticks_ms();
-}
+/* Real definition in host_platform.c — must be linkable (CHD takes &HAL_GetTick). */
+uint32_t HAL_GetTick(void);
 
 #endif /* HOST_STM32H7XX_HAL_H */

@@ -65,9 +65,9 @@ FILE "Game (Track 02).ogg" OGG
     INDEX 01 00:00:00
 ```
 
-OGG should be **44.1 kHz** (mono or stereo). A decode arena (~168–176 KiB,
-codebook-dependent) is taken from RAM_EMU before CD-RAM is mapped; ADPCM RAM
-lives in DTCM so the bump still covers Super CD’s 256 KiB.
+OGG should be **44.1 kHz** (mono or stereo). A decode arena (up to **~224 KiB**
+for CHDtoOGG default `-q 8`) is taken from RAM_EMU before CD-RAM is mapped;
+with LUT8 the Super CD 256 KiB still maps FULL. ADPCM RAM lives in DTCM.
 
 ### CHD discs
 

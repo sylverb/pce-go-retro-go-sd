@@ -21,9 +21,11 @@ bool pce_cd_enable_lut8_bonus(void)
 	s_cd_bonus = NULL;
 	s_cd_bonus_sz = 0;
 	lcd_get_bonus_pool(&s_cd_bonus, &s_cd_bonus_sz);
-	printf("CD: LUT8 bonus=%u KiB for CD-RAM\n",
-	       (unsigned)(s_cd_bonus_sz / 1024u));
-	return s_cd_bonus != NULL && s_cd_bonus_sz >= PCE_CD_RAM_BANK_SIZE;
+	s_cd_lut8 = (s_cd_bonus != NULL && s_cd_bonus_sz >= PCE_CD_RAM_BANK_SIZE) ? 1 : 0;
+	printf("CD: LUT8 bonus=%u KiB for CD-RAM%s\n",
+	       (unsigned)(s_cd_bonus_sz / 1024u),
+	       s_cd_lut8 ? "" : " (RGB565 blit)");
+	return s_cd_lut8 != 0;
 }
 
 bool pce_cd_lut8(void)
