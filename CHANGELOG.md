@@ -1,15 +1,14 @@
 # Changelog
 
-## [v0.0.3]
+## [v0.0.4]
 
 ### Added
 
-- PC Engine CD audio tracks as **OGG Vorbis** (`FILE "track.ogg" OGG` in the cue sheet).
-- **CHD** disc images via libchdr (map sidecar on SD, mirrored to QSPI flash at play).
+- Nothing.
 
 ### Changed
 
-- Switched to LUT8 display instead of RGB565 to free some additional ram.
+- Nothing.
 
 ### Fixed
 
